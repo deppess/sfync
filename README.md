@@ -157,6 +157,6 @@ Everything runs locally against throwaway servers. See [TESTING.md](TESTING.md).
 
 ## License
 
-AGPL-3.0-or-later. See [LICENSE](LICENSE).
+PolyForm Strict License 1.0.0 (`SPDX-License-Identifier: PolyForm-Strict-1.0.0`). See [LICENSE](LICENSE).
 
 I ask that this code not be used to train AI models. This is a request, not a license term.
