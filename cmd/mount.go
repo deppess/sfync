@@ -21,6 +21,9 @@ func detectTerminal() string {
 	}
 
 	// Terminal-specific environment variables
+	if os.Getenv("REX_BLOCK") != "" {
+		return "rex"
+	}
 	if os.Getenv("KITTY_WINDOW_ID") != "" {
 		return "kitty"
 	}
@@ -51,7 +54,7 @@ func detectTerminal() string {
 		return "wezterm"
 	}
 
-	return "kitty"
+	return "rex"
 }
 
 // buildTerminalCmd constructs the exec.Cmd for launching a terminal with a program.
@@ -59,6 +62,10 @@ func detectTerminal() string {
 func buildTerminalCmd(terminal, title, program string, args ...string) *exec.Cmd {
 	base := filepath.Base(terminal)
 	switch base {
+	case "rex":
+		// rex run --label <title> --wait -- <program> [args...]  (new tab; --wait blocks until it exits)
+		cmdArgs := append([]string{"run", "--label", title, "--wait", "--", program}, args...)
+		return exec.Command(terminal, cmdArgs...)
 	case "kitty":
 		// kitty -T <title> -e <program> [args...]
 		cmdArgs := append([]string{"-T", title, "-e", program}, args...)
